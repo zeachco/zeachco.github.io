@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
+import { isInAppBrowser } from '$lib/utilities/inAppBrowser';
 
 export type PhantomGame = 'circuit' | 'cave' | 'climb';
 
@@ -47,18 +48,22 @@ export function phantomGameFullUrl(game: PhantomGame): string {
 export const backgroundOn = writable<boolean>(true);
 
 /**
- * Restore the background toggle on the client: on by default, unless the
- * visitor turned it off earlier (remembered for the duration of the visit).
+ * Restore the background toggle on the client. A choice made during this
+ * visit (remembered for its duration) wins. Without one, the default is on
+ * - except inside an app's embedded browser (Facebook, LinkedIn, ...), where
+ * the animated background is heavy, so it starts off.
  */
 export function initBackgroundOn(): void {
 	if (!browser) return;
 	backgroundOn.update(() => {
 		try {
-			if (sessionStorage.getItem(BG_STORAGE_KEY) === 'off') return false;
+			const stored = sessionStorage.getItem(BG_STORAGE_KEY);
+			if (stored === 'on') return true;
+			if (stored === 'off') return false;
 		} catch {
-			// storage unavailable: on for this page load
+			// storage unavailable: the default applies for this page load
 		}
-		return true;
+		return !isInAppBrowser();
 	});
 }
 
