@@ -14,6 +14,13 @@ const config = {
 			assets: 'build',
 			fallback: null,
 		}),
+		// The site links to apps deployed on the same domain by other
+		// processes (e.g. /pruhs), which are not routes of this app. Crawling
+		// would treat those links as internal and fail the build on 404.
+		// Every page opts into prerendering explicitly, so nothing is lost.
+		prerender: {
+			crawl: false,
+		},
 	},
 };
 

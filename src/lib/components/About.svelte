@@ -1,9 +1,17 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { skills } from '$lib/data/skills';
 	import PageTransition from './PageTransition.svelte';
 
 	const javascript = skills.find(({ name }) => /javascript/i.test(name));
 	if (!javascript?.start) throw new Error(`Missing references`);
+
+	// /pruhs is deployed on the same domain in production; on localhost it
+	// does not exist, so the link points to the live URL instead.
+	const pruhsUrl =
+		browser && ['localhost', '127.0.0.1'].includes(window.location.hostname)
+			? 'https://www.olivier-rousseau-guyot.com/pruhs'
+			: '/pruhs';
 
 	const now = new Date();
 
@@ -100,11 +108,13 @@
 		</p>
 		<p>
 			There's also <a href="https://zeachco.github.io/cells-ai/">Cells AI</a>: a Rust survival
-			simulation of cells that compiles to WebAssembly and runs in the browser. And
-			<a href="https://ndax.up.railway.app/">Ndax Bot</a>, a Rust trading bot with a TUI and
-			hot-reloadable strategies. <a href="https://yenom.up.railway.app/">Yenom</a> started as a side
-			project; it now runs 200+ users on under a dollar a month of infrastructure (Deno + Svelte, OpenAI
-			for the advice column).
+			simulation of cells that compiles to WebAssembly and runs in the browser.
+			<a href={pruhsUrl}>pruhs</a>
+			fingerprints the device in the browser: 19 signals — audio DSP, GPU, fonts, WebRTC, speech, sensors
+			and more — hashed in WebAssembly. And <a href="https://ndax.up.railway.app/">Ndax Bot</a>, a
+			Rust trading bot with a TUI and hot-reloadable strategies.
+			<a href="https://yenom.up.railway.app/">Yenom</a> started as a side project; it now runs 200+ users
+			on under a dollar a month of infrastructure (Deno + Svelte, OpenAI for the advice column).
 		</p>
 		<p>
 			When a business need keeps coming back, I extract it into a package and publish it. <a
