@@ -7,6 +7,7 @@
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
 	import { PAGE_TRANSITION_TIME } from '$lib/utilities/constants';
+	import { parseRolesParam } from '$lib/utilities/roles';
 
 	import type { Role } from '$lib/types';
 
@@ -17,8 +18,7 @@
 	// Parse roles from URL: ?roles=frontend,backend&headless=true
 	// Only access searchParams in the browser to avoid prerender issues
 	$: if (browser) {
-		const rolesParam = $page.url.searchParams.get('roles');
-		selectedRoles = rolesParam ? (rolesParam.split(',') as Role[]) : [];
+		selectedRoles = parseRolesParam($page.url.searchParams.get('roles'));
 		isHeadless = $page.url.searchParams.get('headless') === 'true';
 	}
 

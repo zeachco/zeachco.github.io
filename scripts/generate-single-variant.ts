@@ -31,4 +31,8 @@ async function main() {
 	console.log(`✓ ${filename}`);
 }
 
-main().catch(console.error);
+main().catch((error) => {
+	console.error(error);
+	// Exit non zero: the caller must not treat a missing variant as success.
+	process.exit(1);
+});

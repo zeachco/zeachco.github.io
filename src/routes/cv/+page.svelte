@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { browser } from '$app/environment';
+	import { parseRolesParam } from '$lib/utilities/roles';
 	import { contact } from '$lib/data/contact';
 	import { companies } from '$lib/data/companies';
 	import { skills } from '$lib/data/skills';
@@ -10,8 +11,7 @@
 	let selectedRoles: Role[] = [];
 
 	$: if (browser) {
-		const rolesParam = $page.url.searchParams.get('roles');
-		selectedRoles = rolesParam ? (rolesParam.split(',') as Role[]) : [];
+		selectedRoles = parseRolesParam($page.url.searchParams.get('roles'));
 	}
 
 	function avgScore(item: { score: Record<Role, number> }, roles: Role[]): number {
