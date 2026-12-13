@@ -26,7 +26,9 @@ interface BaseData {
 	score: Record<Role, number>;
 }
 
-export type Label = keyof typeof labels;
+// The string literals of the labels array, not the array's keys (indices and
+// array methods). `keyof typeof labels` would type Label as '0' | '1' | ... .
+export type Label = typeof labels[number];
 
 export interface CompanyData extends BaseData {
 	role?: string;

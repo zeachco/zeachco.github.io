@@ -66,7 +66,7 @@
 		);
 
 	function getGroup(s: SkillData): string {
-		const l = s.labels;
+		const l = s.labels ?? [];
 		if (l.includes('domain')) return 'Domains';
 		if (l.includes('ai')) return 'AI / ML';
 		if (l.includes('platform')) return 'Platform & DevOps';
@@ -195,7 +195,7 @@
 					{#each trainings as t}
 						<div class="edu-item">
 							<span class="edu-name">{t.name}</span>
-							<span class="edu-yr">{yr(t.start)}–{yr(t.end)}</span>
+							<span class="edu-yr">{yr(t.start)}–{t.end ? yr(t.end) : 'present'}</span>
 						</div>
 					{/each}
 				</section>

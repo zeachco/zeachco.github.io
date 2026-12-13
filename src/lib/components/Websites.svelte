@@ -15,8 +15,7 @@
 		<h2>What you get</h2>
 		<ul>
 			<li>
-				<b>Design:</b> layout, typography and a palette that fit you, responsive from phone to
-				desktop.
+				<b>Design:</b> layout, typography and a palette that fit you, responsive from phone to desktop.
 			</li>
 			<li>
 				<b>Build:</b> modern TypeScript (SvelteKit, Node.js), fast pages, accessible, SEO-ready. You
@@ -26,16 +25,16 @@
 				<b>Content:</b> copy written and structured with you, or polished from what you have.
 			</li>
 			<li>
-				<b>Hosting:</b> the site goes live on the same setup I run my own projects on: static sites
-				on GitHub Pages, dynamic ones on Railway, with the domain and the SSL sorted.
+				<b>Hosting:</b> the site goes live on the same setup I run my own projects on: static sites on
+				GitHub Pages, dynamic ones on Railway, with the domain and the SSL sorted.
 			</li>
 		</ul>
 
 		<h2>After launch</h2>
 		<p>
 			A new page, updated prices, a fixed form, a season change: things that used to mean a
-			developer's afternoon are now a message. We agree on a support level that fits, from none to
-			a few hours a month.
+			developer's afternoon are now a message. We agree on a support level that fits, from none to a
+			few hours a month.
 		</p>
 
 		<h2>Pricing</h2>
