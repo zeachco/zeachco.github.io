@@ -23,6 +23,11 @@ interface BaseData {
 	end?: Date;
 	span?: string;
 	labels?: string[];
+}
+
+// Data that carries a per-role score. Trainings have no score, so they
+// extend BaseData directly instead.
+interface ScoredData extends BaseData {
 	score: Record<Role, number>;
 }
 
@@ -30,16 +35,16 @@ interface BaseData {
 // array methods). `keyof typeof labels` would type Label as '0' | '1' | ... .
 export type Label = typeof labels[number];
 
-export interface CompanyData extends BaseData {
+export interface CompanyData extends ScoredData {
 	role?: string;
 	bullets?: string[];
 }
 
-export interface ProjectData extends BaseData {
+export interface ProjectData extends ScoredData {
 	company?: CompanyData;
 }
 
-export interface SkillData extends BaseData {
+export interface SkillData extends ScoredData {
 	percent: number;
 	softskill?: boolean;
 	peak_date?: Date;

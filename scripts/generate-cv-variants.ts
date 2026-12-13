@@ -109,8 +109,8 @@ async function main() {
 		await browser.close();
 	}
 
-	// Kill server
-	process.kill(-server.pid!);
+	// Kill server (pid is undefined when the spawn itself failed)
+	if (server.pid !== undefined) process.kill(-server.pid);
 	console.log('Done!');
 }
 

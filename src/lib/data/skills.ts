@@ -1,6 +1,13 @@
 import type { SkillData } from '$lib/types';
 
-export const skills: SkillData[] = [
+// Raw entries carry the dates as strings; the export converts them to Dates.
+type RawSkill = Omit<SkillData, 'start' | 'end' | 'peak_date'> & {
+	start: string;
+	end?: string;
+	peak_date?: string;
+};
+
+const rawSkills: RawSkill[] = [
 	{
 		name: 'JavaScript',
 		start: '2006-05',
@@ -635,7 +642,9 @@ export const skills: SkillData[] = [
 		note: 'Founding-team-level contributions at Yenom and Pod: full ownership of architecture, DevOps, design systems, and product delivery. Comfortable operating across all layers of the stack with minimal process overhead.',
 		score: { frontend: 0.9, backend: 0.9, techlead: 0.9, management: 0.7 },
 	},
-].map((s: any) => {
+];
+
+export const skills: SkillData[] = rawSkills.map((s) => {
 	return {
 		...s,
 		start: new Date(s.start),
