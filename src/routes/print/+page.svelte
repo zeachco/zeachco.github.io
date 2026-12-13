@@ -11,7 +11,6 @@
 
 	import type { Role } from '$lib/types';
 
-	let printDisclaimer: HTMLDivElement;
 	let selectedRoles: Role[] = [];
 	let isHeadless = false;
 
@@ -23,9 +22,8 @@
 	}
 
 	// let the canvases render
-	onMount(async () =>
+	onMount(() =>
 		setTimeout(() => {
-			printDisclaimer.style.display = 'none';
 			// Don't call print() in headless mode (Puppeteer will handle PDF generation)
 			if (!isHeadless) {
 				print();

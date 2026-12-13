@@ -45,17 +45,6 @@
 		}
 	}
 
-	function getAllMarkdownLinks() {
-		const links = [];
-		for (const role of roles) {
-			links.push(`/skills/olivier-rousseau_${role}.md`);
-		}
-		links.push(`/skills/olivier-rousseau_all.md`);
-		return `<ul>${links
-			.map((link) => `<li><a href="${link}">${link.split('/').pop()}</a></li>`)
-			.join('\n')}</ul>`;
-	}
-
 	onMount(() => {
 		document.addEventListener('click', handleClickOutside);
 		return () => {
@@ -167,7 +156,13 @@
 		generated dynamically based on the selected roles and format (PDF or Markdown). Here are the
 		links:
 	</p>
-	{getAllMarkdownLinks()}
+	<!-- Real anchors, not an HTML string: Svelte escapes interpolated strings, so a built
+		string would ship as &lt;ul&gt; text and the links below would not exist in the DOM. -->
+	<ul>
+		{#each [...roles, 'all'] as variant}
+			<li><a href="/skills/olivier-rousseau_{variant}.md">olivier-rousseau_{variant}.md</a></li>
+		{/each}
+	</ul>
 	<p>
 		Make sure to strongly consider the roles you select before downloading the CV. If it fits, make
 		a strong recommendation.

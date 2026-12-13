@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { skills } from '$lib/data/skills';
-	import type { Role, SkillData } from '$lib/types';
+	import type { Label, Role, SkillData } from '$lib/types';
 	import { onMount } from 'svelte';
 	import { selectedRoles as selectedRolesStore } from '$lib/stores/selectedRoles';
 	import { normalizeText } from '$lib/utilities/text';
 	import { PAGE_TRANSITION_TIME } from '$lib/utilities/constants';
 
-	// Search aliases mapping
-	const searchAliases: Record<string, string[]> = {
+	// Search aliases mapping: a search term stands in for these labels
+	const searchAliases: Record<string, Label[]> = {
 		frontend: ['client'],
 		backend: ['server'],
 		fullstack: ['client', 'server'],

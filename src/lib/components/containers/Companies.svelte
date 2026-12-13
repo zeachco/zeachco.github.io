@@ -7,15 +7,16 @@
 	import { browser } from '$app/environment';
 
 	const comps: CompanyData[] = sortByKey('start', companies);
-	const showAll = !browser || window.location.pathname.includes('print') || true;
+	// Only the current job stays open on the site; the print page opens them all.
+	const showAll = !browser || window.location.pathname.includes('print');
 </script>
 
 <section>
 	<PageTransition pathname="work">
 		<h1>Experience</h1>
 		<div class="flex-list">
-			{#each comps as company}
-				<Company {company} open={comps.indexOf(company) === 0 || showAll} />
+			{#each comps as company, i}
+				<Company {company} open={i === 0 || showAll} />
 			{/each}
 		</div>
 	</PageTransition>
