@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -98,17 +98,19 @@ const PAGES: PageEntry[] = [
 const BASE_URL = 'https://www.olivier-rousseau-guyot.com';
 const SITEMAP_PATH = resolve(process.cwd(), 'static/sitemap.xml');
 
-function git(cmd: string): string {
-	return execSync(cmd, { cwd: process.cwd(), encoding: 'utf-8' }).trim();
+// Run git without a shell: the command and its arguments stay separate, so a
+// file name can never be interpreted as shell syntax.
+function git(args: string[]): string {
+	return execFileSync('git', args, { cwd: process.cwd(), encoding: 'utf-8' }).trim();
 }
 
 function getRepoHeadDate(): string {
-	return git('git log -1 --format=%cs');
+	return git(['log', '-1', '--format=%cs']);
 }
 
 function getFileDate(file: string): string {
 	try {
-		return git(`git log -1 --format=%cs -- ${file}`);
+		return git(['log', '-1', '--format=%cs', '--', file]);
 	} catch {
 		return '';
 	}
@@ -160,15 +162,16 @@ function main(): void {
 	}
 
 	writeFileSync(SITEMAP_PATH, newXml, 'utf-8');
-	execSync(
-		'git commit -m "chore(sitemap): refresh lastmod from git stamps" -- static/sitemap.xml',
+	execFileSync(
+		'git',
+		['commit', '-m', 'chore(sitemap): refresh lastmod from git stamps', '--', 'static/sitemap.xml'],
 		{
 			cwd: process.cwd(),
 			stdio: 'inherit',
 		},
 	);
 
-	const shortHash = git('git rev-parse --short HEAD');
+	const shortHash = git(['rev-parse', '--short', 'HEAD']);
 	console.log(shortHash);
 }
 
