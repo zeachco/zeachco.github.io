@@ -1,9 +1,11 @@
 import { generatePDF } from './pdf-generator';
 import { generateMarkdown } from './markdown-generator';
 import { mkdir } from 'fs/promises';
+import { parseRolesArg } from './variant-combinations';
+
+const SERVER_URL = 'http://localhost:4173';
 
 async function main() {
-	const roles = process.argv[2] || '';
 	const filename = process.argv[3];
 
 	if (!filename) {
@@ -11,10 +13,15 @@ async function main() {
 		process.exit(1);
 	}
 
+	// Unknown roles are an error, not a silent drop: the page drops them, so
+	// trusting one would produce a PDF for a different role set than asked.
+	const selected = parseRolesArg(process.argv[2] || '');
+
 	// Create output directory
 	await mkdir('./build/skills', { recursive: true });
 
-	const url = `http://localhost:4173/print${roles ? `?roles=${roles}` : ''}`;
+	const query = selected.length > 0 ? `?roles=${selected.join(',')}` : '';
+	const url = `${SERVER_URL}/print${query}`;
 
 	console.log(`Generating ${filename}...`);
 

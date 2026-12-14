@@ -5,6 +5,10 @@ import { generateMarkdown } from './markdown-generator';
 import { spawn } from 'child_process';
 import { mkdir } from 'fs/promises';
 
+// One place for the preview server address; the wait loop and the variant
+// URLs both read it from here.
+const SERVER_URL = 'http://localhost:4173';
+
 async function main() {
 	// Create output directory
 	await mkdir('./build/skills', { recursive: true });
@@ -22,10 +26,9 @@ async function main() {
 
 	try {
 		// Wait for server to be ready (up to 30 seconds)
-		const serverUrl = 'http://localhost:4173';
 		for (let i = 0; i < 30; i++) {
 			try {
-				await fetch(serverUrl);
+				await fetch(SERVER_URL);
 				console.log('Server is ready');
 				break;
 			} catch {
@@ -38,7 +41,7 @@ async function main() {
 		console.log('Warming up server...');
 		try {
 			const warmupStart = Date.now();
-			await fetch(`${serverUrl}/cv?roles=frontend,backend,techlead`);
+			await fetch(`${SERVER_URL}/cv?roles=frontend,backend,techlead`);
 			console.log(`Server warmed up in ${Date.now() - warmupStart}ms`);
 			// Give it a moment to settle
 			await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -76,7 +79,7 @@ async function main() {
 					batch.map(async (variant) => {
 						const filename = variantToFilename(variant);
 						const rolesParam = variant.join(',');
-						const url = `http://localhost:4173/cv?roles=${rolesParam}`;
+						const url = `${SERVER_URL}/cv?roles=${rolesParam}`;
 
 						console.log(`Generating ${filename}...`);
 
