@@ -5,9 +5,9 @@
 <section class="grid">
 	<a href={`mailto:${contact.email}`}>{contact.email}</a>
 	<a href={`tel:${contact.phone}`}>{contact.phone}</a>
-	<a target="_blank" href="https://github.com/zeachco">Github/zeachco</a>
-	<a target="_blank" href="https://gitlab.com/zeachco">Gitlab/zeachco</a>
-	<a target="_blank" href="https://www.linkedin.com/in/zeachco">LinkedIn/zeachco</a>
+	<a target="_blank" rel="noopener" href="https://github.com/zeachco">Github/zeachco</a>
+	<a target="_blank" rel="noopener" href="https://gitlab.com/zeachco">Gitlab/zeachco</a>
+	<a target="_blank" rel="noopener" href="https://www.linkedin.com/in/zeachco">LinkedIn/zeachco</a>
 </section>
 
 <style>

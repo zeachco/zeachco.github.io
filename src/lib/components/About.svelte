@@ -103,6 +103,7 @@
 			plain JavaScript, no ML libraries. I wrote the training from scratch in 2021 and I'm still
 			adding games. <a
 				target="_blank"
+				rel="noopener"
 				href="https://zeachco.github.io/phantom-game-ai-training/?game=circuit">Play with it</a
 			>.
 		</p>

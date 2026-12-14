@@ -81,6 +81,7 @@
 				Balls racing through an infinitely generated cave, <a
 					class="game-link"
 					target="_blank"
+					rel="noopener"
 					href={phantomGameFullUrl('cave')}>live, in your browser.</a
 				><br />
 				Same setup, in 3D: each ball carries a self-learning net with variable depth, and the nets compete
@@ -93,6 +94,7 @@
 				Climbers scaling an infinitely generated tower, <a
 					class="game-link"
 					target="_blank"
+					rel="noopener"
 					href={phantomGameFullUrl('climb')}>live, in your browser.</a
 				><br />
 				Same training, in a platformer: each network architecture runs its own pool of climbers racing
@@ -105,6 +107,7 @@
 				Cars learning to drive, <a
 					class="game-link"
 					target="_blank"
+					rel="noopener"
 					href={phantomGameFullUrl('circuit')}>live, in your browser.</a
 				><br />
 				Each car runs a self-learning neural network with a variable-depth hidden layer, and the nets
