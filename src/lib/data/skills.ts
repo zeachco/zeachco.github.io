@@ -65,7 +65,7 @@ const rawSkills: RawSkill[] = [
 		start: '2015-03',
 		percent: 70,
 		labels: ['platform', 'server'],
-		note: 'Docker, CI/CD pipelines and release automation across Shopify, AppDirect and Stay22 (Terraform/CDK8s); at Yenom I own the entire deployment story on under $1/month of infrastructure.',
+		note: 'Docker, CI/CD pipelines and release automation across Shopify, AppDirect and Stay22 (Terraform/CDK8s). At Yenom I own the entire deployment story on Railway (services, managed Mongo, SSH tunnels, deploy from main) on under $1/month of infrastructure.',
 		score: {
 			frontend: 0.2,
 			backend: 0.8,
@@ -113,6 +113,32 @@ const rawSkills: RawSkill[] = [
 		},
 	},
 	{
+		name: 'llama.cpp',
+		start: '2025-01',
+		percent: 70,
+		labels: ['llm', 'platform', 'server'],
+		note: 'My daily-driver inference stack: an auto router that picks the model per task, per-model presets (context windows, slot counts, sampling), GPU clock caps, and benchmark-driven tuning across my Linux boxes. The tooling around it: sniff_llms, a packet-capture inspector, and a Rust daemon that loads and unloads models on demand.',
+		score: {
+			frontend: 0.1,
+			backend: 0.7,
+			techlead: 0.7,
+			management: 0.3,
+		},
+	},
+	{
+		name: 'Agentic development',
+		start: '2025-06',
+		percent: 75,
+		labels: ['programming', 'ai', 'llm'],
+		note: 'Coding agents as a build system. Yenom runs a custom SDLC: in-app feedback becomes GitHub issues, serial agents implement them under hard safety rules (never push, protected paths, explicit verdicts), with complexity checkpoints and auto-changelogs. An autonomous loop drives my repos and opens draft PRs for review.',
+		score: {
+			frontend: 0.3,
+			backend: 0.7,
+			techlead: 0.9,
+			management: 0.6,
+		},
+	},
+	{
 		name: 'Crypto',
 		start: '2021-04',
 		percent: 35,
@@ -130,12 +156,25 @@ const rawSkills: RawSkill[] = [
 		start: '2018',
 		percent: 75,
 		labels: ['programming', 'client', 'server'],
-		note: 'Deno in production (Yenom) and as a bridge between Node and modern TypeScript.',
+		note: 'Deno in production at Yenom (2023-2025, since replaced by Bun) and as a bridge between Node and modern TypeScript.',
 		score: {
 			frontend: 0.7,
 			backend: 0.8,
 			techlead: 0.7,
 			management: 0.5,
+		},
+	},
+	{
+		name: 'Bun',
+		start: '2025-06',
+		percent: 65,
+		labels: ['programming', 'server'],
+		note: 'Yenom runs on Bun: runtime, package manager and test runner, with Biome for linting. Fast enough that it replaced the Deno setup.',
+		score: {
+			frontend: 0.5,
+			backend: 0.8,
+			techlead: 0.6,
+			management: 0.3,
 		},
 	},
 	{
@@ -277,7 +316,7 @@ const rawSkills: RawSkill[] = [
 		name: 'Debian systems',
 		percent: 90,
 		labels: ['programming', 'platform', 'server'],
-		note: 'Primary operating system for development, server administration, and DevOps workflows since 2007. Expert in maintaining Debian environments and seamless integration with Windows via WSL for versatile cross-platform development.',
+		note: 'Primary operating system for development, server administration, and DevOps workflows since 2007. One dotfiles repo provisions every box I run: Debian and WSL2, Arch-based Omarchy (Hyprland), Raspberry Pi, Termux on Android, and macOS, with the same tools, aliases and agent setup.',
 		start: '2007-05',
 		score: {
 			frontend: 0.6,
@@ -537,6 +576,19 @@ const rawSkills: RawSkill[] = [
 			backend: 0.4,
 			techlead: 0.5,
 			management: 0.3,
+		},
+	},
+	{
+		name: 'Kotlin & Android',
+		start: '2025-11',
+		percent: 55,
+		labels: ['programming', 'client'],
+		note: 'Native Android in Kotlin and Jetpack Compose: Sistant, an offline-first checklist app with a 350 MB on-device model, plus Termux as a daily Linux-on-Android environment. Gradle, unit tests, and adb deployment.',
+		score: {
+			frontend: 0.6,
+			backend: 0.2,
+			techlead: 0.4,
+			management: 0.2,
 		},
 	},
 	{
