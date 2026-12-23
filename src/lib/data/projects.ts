@@ -14,6 +14,13 @@ export const projects: Project[] = [
 		flagship: true,
 	},
 	{
+		name: 'Yenom',
+		href: 'https://yenom.up.railway.app/',
+		description:
+			'A personal-finance PWA for recurring money: rent, subscriptions, salary, loan payments. List each item once with a frequency and it keeps the monthly and yearly totals; optional Plaid bank import.',
+		flagship: true,
+	},
+	{
 		name: 'Cells AI',
 		href: 'https://zeachco.github.io/cells-ai/',
 		description:
