@@ -89,6 +89,20 @@
 				Every run gets a fresh random tunnel. A second network watches the pack and hot-swaps in the
 				winning architecture mid-run.
 			</p>
+		{:else if $phantomGame === 'highway'}
+			<p>
+				Cars learning to weave through highway traffic, <a
+					class="game-link"
+					target="_blank"
+					rel="noopener"
+					href={phantomGameFullUrl('highway')}>live, in your browser.</a
+				><br />
+				Three lanes, a fixed field of obstacles and slower cars, and 17 forward sensors. There is no
+				generated track here: one highway for every run, so the saved brains compare fairly. A red death
+				line sweeps up the road behind the pack, so a car that stalls or falls behind is out. Every car
+				trains in the browser, single-threaded, plain JavaScript, and a mixed brain can route between
+				the trained experts instead of driving with one of its own.
+			</p>
 		{:else if $phantomGame === 'climb'}
 			<p>
 				Climbers scaling an infinitely generated tower, <a

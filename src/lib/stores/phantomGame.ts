@@ -2,16 +2,16 @@ import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 import { isInAppBrowser } from '$lib/utilities/inAppBrowser';
 
-export type PhantomGame = 'circuit' | 'cave' | 'climb';
+export type PhantomGame = 'circuit' | 'cave' | 'highway' | 'climb';
 
 const BASE_URL = 'https://www.olivier-rousseau-guyot.com/phantom-game-ai-training/';
 const STORAGE_KEY = 'phantom-game';
 const BG_STORAGE_KEY = 'phantom-bg';
 
-const GAME_CYCLE: PhantomGame[] = ['circuit', 'cave', 'climb'];
+const GAME_CYCLE: PhantomGame[] = ['circuit', 'cave', 'highway', 'climb'];
 
 function isPhantomGame(value: string | null): value is PhantomGame {
-	return value === 'circuit' || value === 'cave' || value === 'climb';
+	return GAME_CYCLE.some((game) => game === value);
 }
 
 export function nextPhantomGame(game: PhantomGame | null): PhantomGame {
