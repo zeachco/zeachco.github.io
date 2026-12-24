@@ -2,7 +2,7 @@
 // Usage: bun run scripts/screenshot.ts <outDir> [route=interaction ...]
 // Interactions: "clickCV" (open CV dropdown), "skills" (tick frontend role),
 // "search" (tick frontend + type 'react')
-import puppeteer from 'puppeteer';
+import { launchBrowser } from './browser';
 
 const BASE = 'http://localhost:5174';
 const outDir = process.argv[2] ?? '/tmp/shots';
@@ -21,10 +21,7 @@ const routes: Array<[string, string, string]> = [
 import { mkdirSync } from 'node:fs';
 mkdirSync(outDir, { recursive: true });
 
-const browser = await puppeteer.launch({
-	headless: true,
-	args: ['--no-sandbox', '--disable-dev-shm-usage'],
-});
+const browser = await launchBrowser();
 
 for (const [path, interaction, name] of routes) {
 	const page = await browser.newPage();

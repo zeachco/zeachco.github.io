@@ -1,6 +1,6 @@
 // Generate the Open Graph / Twitter card image (1200x630) shared by all pages.
 // Usage: bun run scripts/generate-og-image.ts
-import puppeteer from 'puppeteer';
+import { launchBrowser } from './browser';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -93,10 +93,7 @@ const dir = mkdtempSync(join(tmpdir(), 'og-image-'));
 const file = join(dir, 'og.html');
 writeFileSync(file, html);
 
-const browser = await puppeteer.launch({
-	headless: true,
-	args: ['--no-sandbox', '--disable-dev-shm-usage'],
-});
+const browser = await launchBrowser();
 try {
 	const page = await browser.newPage();
 	await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });

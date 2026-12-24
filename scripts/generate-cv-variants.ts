@@ -1,18 +1,9 @@
 import { generateCombinations, variantToFilename } from './variant-combinations';
-import puppeteer from 'puppeteer';
-import { generatePDF } from './pdf-generator';
-import { generateMarkdown } from './markdown-generator';
+import { launchBrowser } from './browser';
+import { PREVIEW_URL, writeVariantFiles } from './variant-pipeline';
 import { spawn } from 'child_process';
-import { mkdir } from 'fs/promises';
-
-// One place for the preview server address; the wait loop and the variant
-// URLs both read it from here.
-const SERVER_URL = 'http://localhost:4173';
 
 async function main() {
-	// Create output directory
-	await mkdir('./build/skills', { recursive: true });
-
 	// Start preview server
 	console.log('Starting preview server...');
 	const server = spawn('bun', ['run', 'preview'], { detached: true, stdio: 'ignore' });
@@ -28,7 +19,7 @@ async function main() {
 		// Wait for server to be ready (up to 30 seconds)
 		for (let i = 0; i < 30; i++) {
 			try {
-				await fetch(SERVER_URL);
+				await fetch(PREVIEW_URL);
 				console.log('Server is ready');
 				break;
 			} catch {
@@ -41,7 +32,7 @@ async function main() {
 		console.log('Warming up server...');
 		try {
 			const warmupStart = Date.now();
-			await fetch(`${SERVER_URL}/cv?roles=frontend,backend,techlead`);
+			await fetch(`${PREVIEW_URL}/cv?roles=frontend,backend,techlead`);
 			console.log(`Server warmed up in ${Date.now() - warmupStart}ms`);
 			// Give it a moment to settle
 			await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -50,14 +41,7 @@ async function main() {
 		}
 
 		// Launch browser once
-		const browser = await puppeteer.launch({
-			headless: true,
-			args: [
-				'--no-sandbox',
-				'--disable-setuid-sandbox',
-				'--disable-dev-shm-usage', // Important for CI
-			],
-		});
+		const browser = await launchBrowser();
 
 		try {
 			const combinations = generateCombinations();
@@ -79,21 +63,12 @@ async function main() {
 					batch.map(async (variant) => {
 						const filename = variantToFilename(variant);
 						const rolesParam = variant.join(',');
-						const url = `${SERVER_URL}/cv?roles=${rolesParam}`;
+						const url = `${PREVIEW_URL}/cv?roles=${rolesParam}`;
 
 						console.log(`Generating ${filename}...`);
 
 						try {
-							// Generate PDF
-							await generatePDF(url, `./build/skills/olivier-rousseau_${filename}.pdf`, browser);
-
-							// Fetch HTML for Markdown generation
-							const response = await fetch(url);
-							const html = await response.text();
-
-							// Generate Markdown
-							await generateMarkdown(html, `./build/skills/olivier-rousseau_${filename}.md`);
-
+							await writeVariantFiles(url, filename, browser);
 							console.log(`✓ ${filename}`);
 						} catch (error) {
 							console.error(

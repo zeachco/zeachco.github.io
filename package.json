@@ -7,7 +7,6 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"generate-cv-variants": "bun run scripts/generate-cv-variants.ts",
-		"list-variants": "bun run scripts/list-variants.ts",
 		"generate-single-variant": "bun run scripts/generate-single-variant.ts",
 		"generate-og-image": "bun run scripts/generate-og-image.ts",
 		"sitemap": "bun run scripts/generate-sitemap.ts",

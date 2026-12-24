@@ -1,4 +1,5 @@
-import puppeteer, { type Browser } from 'puppeteer';
+import type { Browser } from 'puppeteer';
+import { launchBrowser } from './browser';
 
 export async function generatePDF(
 	url: string,
@@ -6,16 +7,7 @@ export async function generatePDF(
 	browser?: Browser,
 	retries = 2,
 ): Promise<void> {
-	const browserInstance =
-		browser ||
-		(await puppeteer.launch({
-			headless: true,
-			args: [
-				'--no-sandbox',
-				'--disable-setuid-sandbox',
-				'--disable-dev-shm-usage', // Important for CI
-			],
-		}));
+	const browserInstance = browser || (await launchBrowser());
 
 	let lastError: Error | undefined;
 
