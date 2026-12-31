@@ -15,7 +15,7 @@ export const projects: Project[] = [
 	},
 	{
 		name: 'Yenom',
-		href: 'https://yenom.up.railway.app/',
+		href: 'https://app.yenom.ca/',
 		description:
 			'A personal-finance PWA for recurring money: rent, subscriptions, salary, loan payments. List each item once with a frequency and it keeps the monthly and yearly totals; optional Plaid bank import.',
 		flagship: true,

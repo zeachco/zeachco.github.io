@@ -114,7 +114,7 @@
 			fingerprints the device in the browser: 19 signals — audio DSP, GPU, fonts, WebRTC, speech, sensors
 			and more — hashed in WebAssembly. And <a href="https://ndax.up.railway.app/">Ndax Bot</a>, a
 			Rust trading bot with a TUI and hot-reloadable strategies.
-			<a href="https://yenom.up.railway.app/">Yenom</a>, a PWA that tracks recurring money &mdash;
+			<a href="https://app.yenom.ca/">Yenom</a>, a PWA that tracks recurring money &mdash;
 			rent, subscriptions, salary &mdash; started as a side project; it now runs 200+ users on under
 			a dollar a month of infrastructure (Next.js on Railway, MongoDB, optional Plaid bank import).
 		</p>
