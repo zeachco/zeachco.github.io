@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Pre-commit hook: runs the same checks as the CI workflow
+# (.github/workflows/vite-gh-pages.yml), in the same order, so a commit
+# that would fail CI never lands.
+#
+# Setup after a fresh clone (one time, per clone):
+#   git config core.hooksPath .githooks
+#
+# Skip in an emergency with: git commit --no-verify
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+run() {
+	echo "▶ $1 (CI step: bun run $2)"
+	bun run "$2"
+}
+
+run "Type check" check
+run "Lint" lint
+run "Test" test
+run "Build production bundle" build
+run "Generate all CV variants" generate-cv-variants
+
+echo "✔ All CI checks passed."
