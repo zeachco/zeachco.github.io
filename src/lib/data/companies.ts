@@ -41,6 +41,7 @@ export const companies: CompanyData[] = [
 	},
 	{
 		name: 'Yenom (self-founded)',
+		url: 'https://yenom.ca/',
 		role: 'Founder & Full-Stack Developer',
 		start: '2023-02',
 		note: `A personal-finance app I founded and built end to end (Deno, Svelte, TypeScript). I own everything: the database, the DevOps, the design. 200+ users on under $1/month of infrastructure; OpenAI powers the advice features.`,

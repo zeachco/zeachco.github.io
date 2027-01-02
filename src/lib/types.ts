@@ -44,6 +44,7 @@ export type Label = typeof labels[number];
 export interface CompanyData extends ScoredData {
 	role?: string;
 	bullets?: string[];
+	url?: string;
 }
 
 export interface ProjectData extends ScoredData {

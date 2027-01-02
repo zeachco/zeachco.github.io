@@ -43,8 +43,8 @@
 		</p>
 		<p>
 			Most of my career was spent in small companies where I owned the whole stack. I also founded
-			Yenom myself. The part I keep coming back to is the build: taking a complicated thing from
-			zero to running, month after month.
+			<a href="https://yenom.ca/">Yenom</a> myself. The part I keep coming back to is the build: taking
+			a complicated thing from zero to running, month after month.
 		</p>
 
 		<h3>How I lead</h3>
@@ -114,7 +114,7 @@
 			fingerprints the device in the browser: 19 signals — audio DSP, GPU, fonts, WebRTC, speech, sensors
 			and more — hashed in WebAssembly. And <a href="https://ndax.up.railway.app/">Ndax Bot</a>, a
 			Rust trading bot with a TUI and hot-reloadable strategies.
-			<a href="https://app.yenom.ca/">Yenom</a>, a PWA that tracks recurring money &mdash; rent,
+			<a href="https://yenom.ca/">Yenom</a>, a PWA that tracks recurring money &mdash; rent,
 			subscriptions, salary &mdash; started as a side project; it now runs 200+ users on under a
 			dollar a month of infrastructure (Next.js on Railway, MongoDB, optional Plaid bank import).
 		</p>

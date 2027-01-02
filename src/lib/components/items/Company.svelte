@@ -30,7 +30,14 @@
 </script>
 
 <details {open}>
-	<summary>{company.name} <small>{experienceTime}</small></summary>
+	<summary>
+		{#if company.url}
+			<a href={company.url} target="_blank" rel="noopener">{company.name}</a>
+		{:else}
+			{company.name}
+		{/if}
+		<small>{experienceTime}</small>
+	</summary>
 	<span class="labels no-print">
 		{#each labels as label}
 			<Label name={label} />

@@ -3,7 +3,7 @@
 	import type { Label, Role, SkillData } from '$lib/types';
 	import { onMount } from 'svelte';
 	import { selectedRoles as selectedRolesStore } from '$lib/stores/selectedRoles';
-	import { normalizeText } from '$lib/utilities/text';
+	import { normalizeText, linkifyYenom } from '$lib/utilities/text';
 	import { PAGE_TRANSITION_TIME } from '$lib/utilities/constants';
 
 	// Search aliases mapping: a search term stands in for these labels
@@ -172,7 +172,7 @@
 					</small>
 				{/if}
 				{#if skill.note}
-					<p class="skill-note">{skill.note}</p>
+					<p class="skill-note">{@html linkifyYenom(skill.note)}</p>
 				{/if}
 				{#if skill.labels}
 					<div class="skill-labels no-print">

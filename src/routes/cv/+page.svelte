@@ -155,7 +155,13 @@
 			{#each visibleCompanies as c}
 				<div class="exp-item">
 					<div class="exp-row">
-						<strong class="exp-co">{c.name}</strong>
+						<strong class="exp-co">
+							{#if c.url}
+								<a href={c.url}>{c.name}</a>
+							{:else}
+								{c.name}
+							{/if}
+						</strong>
 						<span class="exp-date">{fmt(c.start)} – {c.end ? fmt(c.end) : 'present'}</span>
 					</div>
 					{#if c.role}<p class="exp-title">{c.role}</p>{/if}
